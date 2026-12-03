@@ -1,3 +1,7 @@
+### 👉 [Pobierz instalator Rejestr Wjazdów v1.0.0 (Windows x64)](../../releases/latest)
+
+
+
 # Rejestr Wjazdów
 
 **Lokalny system ANPR/LPR do odczytu tablic rejestracyjnych z kamer IP**  
