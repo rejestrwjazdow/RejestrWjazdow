@@ -5,6 +5,8 @@ Wersja dokumentacji: **1.0.0** · Platforma: **Windows 10/11 x64**
 
 Rejestr Wjazdów służy do obserwacji wjazdów i wyjazdów, automatycznego wykrywania pojazdów oraz odczytywania numerów rejestracyjnych z obrazu kamer. Program uruchamia się na komputerze użytkownika, a obsługa odbywa się przez lokalny panel w przeglądarce.
 
+Dostępny jest **bezpłatny, 7-dniowy okres testowy**, który pozwala sprawdzić działanie programu na własnym komputerze i z własnymi kamerami. Informacje o uruchomieniu testu znajdują się w sekcji „Aktywacja licencji”.
+
 ## Najważniejsze funkcje
 
 - Obsługa strumieni wideo z kamer IP, przede wszystkim RTSP.
@@ -46,12 +48,14 @@ Przed dodaniem kamery sprawdź, czy komputer z programem ma dostęp do jej strum
 
 Aktywacja odbywa się za pomocą pliku licencji i nie wymaga stałego połączenia z internetowym serwerem licencyjnym.
 
+Przed zakupem można skorzystać z **bezpłatnego 7-dniowego okresu testowego**. Aby go uruchomić, skontaktuj się z wydawcą i poproś o plik licencji testowej. Test jest aktywowany w taki sam sposób jak standardowa licencja.
+
 1. Przy pierwszym uruchomieniu przejdź do ekranu aktywacji.
 2. Użyj przycisku **KOPIUJ MÓJ IDENTYFIKATOR**, aby skopiować identyfikator komputera wyświetlony przez program.
-3. Przekaż identyfikator wydawcy lub osobie obsługującej licencje, korzystając z oficjalnego kanału kontaktu.
-4. Po otrzymaniu pliku `licencja.oko` zapisz go na komputerze.
+3. Przekaż identyfikator wydawcy, korzystając z oficjalnego kanału kontaktu.
+4. Otrzymasz plik `licencja.oko` — testowy albo standardowy. Zapisz go na komputerze.
 5. Wróć do programu, wybierz otrzymany plik i naciśnij **AKTYWUJ LICENCJĘ**.
-6. Po poprawnej weryfikacji programu uruchomi kamery i analizę AI.
+6. Po poprawnej weryfikacji program uruchomi kamery i analizę AI.
 
 Licencja jest podpisana cyfrowo i przypisana do identyfikatora komputera. Może określać okres ważności oraz maksymalną liczbę aktywnych kamer. Nie edytuj pliku licencji ręcznie — zmiana jego zawartości unieważnia podpis. W razie wymiany komputera lub problemów z aktywacją napisz na adres kontaktowy podany w sekcji **Kontakt**.
 
@@ -72,15 +76,9 @@ W panelu można:
 
 ## Dane użytkownika i aktualizacje
 
-W instalacji dla Windows dane użytkownika są przechowywane oddzielnie od plików programu, w katalogu:
+Program zapisuje ustawienia, konfigurację kamer, historię, listy tablic, powiadomienia, obrazy i logi w katalogu danych użytkownika. Dokładna lokalizacja może zależeć od sposobu dystrybucji i wersji programu, dlatego przed aktualizacją sprawdź katalog danych używany przez daną instalację.
 
-```text
-%LOCALAPPDATA%\Rejestr Wjazdów\Dane
-```
-
-W tym miejscu zapisywane są m.in. ustawienia, konfiguracja kamer, plik licencji, historia, listy tablic, powiadomienia, obrazy i logi. Dzięki oddzieleniu danych od katalogu programu aktualizacja może zastąpić pliki aplikacji bez konieczności ponownego konfigurowania kamer.
-
-Przed aktualizacją, reinstalacją systemu Windows lub przeniesieniem programu na inny komputer wykonaj kopię zapasową całego folderu danych. Nie usuwaj go ręcznie, jeżeli chcesz zachować historię i konfigurację.
+Przed aktualizacją, reinstalacją systemu Windows lub przeniesieniem programu na inny komputer wykonaj kopię zapasową całego katalogu danych. Nie usuwaj go ręcznie, jeżeli chcesz zachować historię i konfigurację. Aktualizację wykonuj instalatorem po zamknięciu programu.
 
 ## Wymagania i wykorzystanie GPU
 
@@ -97,31 +95,18 @@ Rzeczywista wydajność zależy od komputera, sterowników, liczby kamer, rozdzi
 
 Panel aplikacji działa lokalnie i nasłuchuje na interfejsie `127.0.0.1`. Obraz z kamer jest pobierany ze skonfigurowanych źródeł, a zdarzenia i pliki wynikowe są zapisywane w katalogu danych użytkownika. Dostęp do komputera, folderu danych i haseł do kamer powinien być ograniczony do upoważnionych osób.
 
-Nie publikuj identyfikatorów komputerów, plików licencji, haseł do kamer, zrzutów z monitoringu ani logów zawierających dane klientów w publicznych zgłoszeniach. Do diagnostyki przekazuj tylko informacje potrzebne do rozwiązania problemu i usuń z nich dane wrażliwe.
+Użytkownik odpowiada za posiadanie odpowiednich uprawnień do obsługiwanych kamer i za zgodne z prawem korzystanie z obrazu oraz danych rejestracyjnych. Nie publikuj identyfikatorów komputerów, plików licencji, haseł do kamer, zrzutów z monitoringu ani logów zawierających dane klientów w publicznych zgłoszeniach. Do diagnostyki przekazuj tylko informacje potrzebne do rozwiązania problemu i usuń z nich dane wrażliwe.
 
 ## Komponenty zewnętrzne i licencje
 
-Program wykorzystuje biblioteki oraz modele zewnętrzne. Warunki licencyjne mogą być różne dla kodu bibliotek i dla poszczególnych plików modeli. Informacje i noty dotyczące komponentów dołączonych do konkretnego wydania należy zachować razem z tym wydaniem. Licencja biblioteki nie oznacza automatycznie, że każdy model, jego wagi lub dane treningowe mają identyczne warunki wykorzystania.
+Program wykorzystuje biblioteki i modele zewnętrzne. Ich warunki licencyjne dotyczą konkretnych komponentów i nie oznaczają automatycznie, że cały program Rejestr Wjazdów jest udostępniany na tej samej licencji.
+
+Wykaz rozpoznanych komponentów, źródeł, identyfikatorów licencji i informacji o wymaganych notach znajduje się w pliku [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md). Teksty licencji i nota dotycząca modelu detekcji tablic są w katalogu [`LICENSES`](LICENSES/).
+
+Warunki korzystania z samego programu Rejestr Wjazdów, dostępne okresy aktywacji i limity kamer są określane w odrębnej licencji wydawanej użytkownikowi. Licencje komponentów zewnętrznych nie zastępują tej licencji.
 
 ## Kontakt
 
 - **Projekt:** Rejestr Wjazdów
-- **E-mail:** [rejestrwjazdow@gmail.com](mailto:rejestrwjazdow@gmail.com)
+- **E-mail:** rejestrwjazdow@gmail.com
 - **Zgłaszanie problemów:** napisz na powyższy adres. W wiadomości podaj wersję programu i opisz problem. Przed wysłaniem logów lub zrzutów ekranu usuń z nich hasła, identyfikatory licencji i inne dane wrażliwe.
-
-Warunki licencji, dostępne okresy aktywacji i limity kamer są przekazywane indywidualnie przez kontakt e-mail. W tym pliku nie są publikowane ceny ani indywidualne oferty.
-
-<!--
-**rejestrwjazdow/RejestrWjazdow** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-
-Here are some ideas to get you started:
-
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
