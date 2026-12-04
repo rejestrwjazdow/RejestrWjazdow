@@ -44,7 +44,7 @@ Instalator `REJESTR_WJAZDOW_Setup.exe` został przeskanowany przez dwa serwisy a
 
 ![Wynik skanowania instalatora w Jotti — 0/13](assets/jotti-2026-12-04.png)
 
-*Wyniki dotyczą konkretnego pliku i stanu baz skanerów w dniu 4 grudnia 2026 r. Brak wykryć nie stanowi stuprocentowej gwarancji bezpieczeństwa.*
+*Wyniki dotyczą konkretnego pliku i stanu baz skanerów w dniu 4 grudnia 2026 r. 
 
 ## Konfiguracja kamer IP
 
