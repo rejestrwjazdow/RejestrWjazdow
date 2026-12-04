@@ -1,8 +1,9 @@
-### 👉 [Pobierz instalator Rejestr Wjazdów v1.0.0 (Windows x64)](../../releases/latest)
-
 # Rejestr Wjazdów
 
-**Lokalny system ANPR/LPR do odczytu tablic rejestracyjnych z kamer IP**  
+### 👉 [Pobierz instalator Rejestr Wjazdów v1.0.0 (Windows x64)](../../releases/latest)
+
+**Lokalny system ANPR/LPR do odczytu tablic rejestracyjnych z kamer IP**
+
 Wersja dokumentacji: **1.0.0** · Platforma: **Windows 10/11 x64**
 
 Rejestr Wjazdów służy do obserwacji wjazdów i wyjazdów, automatycznego wykrywania pojazdów oraz odczytywania numerów rejestracyjnych z obrazu kamer. Program uruchamia się na komputerze użytkownika, a obsługa odbywa się przez lokalny panel w przeglądarce.
@@ -17,6 +18,11 @@ Dostępny jest **bezpłatny, 7-dniowy okres testowy**, który pozwala sprawdzić
 - Zapisywanie wycinków tablic oraz pełnych klatek powiązanych ze zdarzeniami.
 - Wyszukiwanie i przeglądanie historii oraz eksport danych i raportów do CSV.
 - Biała i czarna lista numerów rejestracyjnych wraz z lokalnymi powiadomieniami o dopasowaniu.
+- Powiadomienia na telefon za pomocą osobnego panelu mobilnego w lokalnej sieci Wi-Fi.
+- Parowanie telefonu z komputerem za pomocą kodu QR.
+- Możliwość ręcznego sterowania podłączonym szlabanem.
+- Możliwość automatycznego sterowania szlabanem na podstawie skonfigurowanych reguł i rozpoznanych tablic.
+- Obsługa różnych sposobów komunikacji ze sterownikami szlabanów.
 - Konfiguracja kamer, ustawień działania i przechowywania danych z poziomu panelu.
 
 Wynik OCR zależy m.in. od jakości obrazu, ostrości, oświetlenia, kąta ustawienia kamery, prędkości pojazdu i stanu tablicy. Odczyt automatyczny należy traktować jako pomoc dla operatora, a nie gwarancję bezbłędnej identyfikacji.
@@ -28,13 +34,17 @@ Wynik OCR zależy m.in. od jakości obrazu, ostrości, oświetlenia, kąta ustaw
 3. Po instalacji uruchom program ze skrótu w menu Start lub z pulpitu.
 4. Program otworzy lokalny panel w przeglądarce. Domyślny adres to:
 
-   `http://127.0.0.1:8765`
+`http://127.0.0.1:8765`
 
-Jeżeli podczas uruchamiania instalatora Windows wyświetli komunikat Microsoft Defender SmartScreen, nie musi to oznaczać, że program zawiera zagrożenie. Rejestr Wjazdów jest niezależnym projektem, a instalator nie posiada obecnie płatnego certyfikatu podpisu cyfrowego. Z tego powodu Windows może wyświetlać ostrzeżenie o nieznanym wydawcy lub braku rozpoznanej reputacji pliku.
+### Informacja o Windows SmartScreen
 
-Instalator został dodatkowo przeskanowany przez VirusTotal i Jotti — w przedstawionych wynikach nie odnotowano wykryć (zrzuty ekranu znajdują się poniżej).
+Jeżeli podczas uruchamiania instalatora Windows wyświetli komunikat Microsoft Defender SmartScreen, nie musi to oznaczać, że program zawiera zagrożenie.
 
-Dokładamy starań, aby program był bezpieczny i działał lokalnie na komputerze użytkownika. Jeśli pobierasz instalator z oficjalnego repozytorium Rejestru Wjazdów, sprawdź, czy jest to właściwa wersja wydania.
+Rejestr Wjazdów jest niezależnym projektem, a instalator nie posiada obecnie płatnego certyfikatu podpisu cyfrowego. Dlatego Windows może wyświetlać informację o nieznanym wydawcy lub braku rozpoznanej reputacji pliku. Jest to możliwe w przypadku nowych i mniej rozpowszechnionych programów.
+
+Instalator został dodatkowo przeskanowany przez serwisy VirusTotal i Jotti. W przedstawionych wynikach nie odnotowano wykryć. Zrzuty ekranu z wynikami znajdują się w dalszej części dokumentacji.
+
+Program został przygotowany z myślą o lokalnym działaniu na komputerze użytkownika. Instalator pobieraj z oficjalnego repozytorium projektu i zawsze sprawdzaj, czy pobierasz właściwe wydanie.
 
 ## Wyniki skanowania instalatora
 
@@ -48,7 +58,7 @@ Instalator `REJESTR_WJAZDOW_Setup.exe` został przeskanowany przez dwa serwisy a
 
 ![Wynik skanowania instalatora w Jotti — 0/13](assets/wirysek1.png)
 
-*Wyniki dotyczą konkretnego pliku i stanu baz skanerów w dniu 4 grudnia 2026 r.*
+*Wyniki dotyczą konkretnego pliku i stanu baz skanerów w dniu 4 grudnia 2026 r. Wyniki skanowania mogą się zmieniać wraz z aktualizacją baz antywirusowych.*
 
 ## Konfiguracja kamer IP
 
@@ -90,13 +100,69 @@ W panelu można:
 - przeglądać historię zdarzeń i powiązane obrazy;
 - wyszukiwać wpisy oraz pobierać dane i raporty CSV;
 - zarządzać białą i czarną listą tablic;
-- przeglądać powiadomienia o rozpoznanych numerach znajdujących się na listach.
+- przeglądać powiadomienia o rozpoznanych numerach znajdujących się na listach;
+- konfigurować i obsługiwać moduł sterowania szlabanem;
+- ręcznie wydawać polecenia otwarcia szlabanu, jeśli sterownik jest podłączony i skonfigurowany.
 
-**Biała lista** i **czarna lista** służą do oznaczania numerów, które mają wywoływać powiadomienia po rozpoznaniu. Jeżeli ten sam numer znajduje się na obu listach, program tworzy wspólne powiadomienie. Listy nie są samodzielnym systemem kontroli dostępu i nie sterują fizycznym szlabanem.
+**Biała lista** i **czarna lista** służą do oznaczania numerów, które mają wywoływać powiadomienia po rozpoznaniu. Jeżeli ten sam numer znajduje się na obu listach, program tworzy wspólne powiadomienie. Listy nie są samodzielnym systemem kontroli dostępu — działanie automatycznego sterowania szlabanem zależy od konfiguracji reguł i podłączonego sterownika.
+
+## Powiadomienia na telefon
+
+Rejestr Wjazdów umożliwia korzystanie z osobnego panelu powiadomień na telefonie. Dzięki temu można sprawdzać informacje o pojazdach rozpoznanych na białej i czarnej liście bez konieczności otwierania głównego panelu na komputerze.
+
+Połączenie odbywa się w lokalnej sieci Wi-Fi lub LAN. Telefon i komputer muszą być podłączone do tej samej sieci.
+
+### Pierwsze połączenie telefonu
+
+1. Uruchom Rejestr Wjazdów na komputerze.
+2. Przejdź do funkcji powiadomień Wi-Fi.
+3. Włącz usługę i wygeneruj kod QR.
+4. Zeskanuj kod telefonem.
+5. Wprowadź hasło administratora i dokończ parowanie.
+
+Kod QR jest jednorazowy i wygasa po 120 sekundach. Po sparowaniu telefon może ponownie otwierać panel bez każdorazowego skanowania kodu, o ile nie zostaną usunięte zapisane dane witryny lub cofnięte uprawnienia urządzenia.
+
+### Jak działają powiadomienia?
+
+- Telefon wyświetla informacje o dopasowaniach z białej i czarnej listy.
+- Połączenie przeznaczone jest do prywatnej sieci lokalnej, a nie do publicznego internetu.
+- Lista zdarzeń odświeża się co kilka sekund, gdy panel jest otwarty na pierwszym planie.
+- Nie są to systemowe powiadomienia push.
+- Po zamknięciu strony lub przejściu przeglądarki w tło aktualizowanie może zostać wstrzymane.
+- Panel mobilny służy do powiadomień i nie udostępnia pełnego panelu komputerowego ani sterowania szlabanem.
+
+Do korzystania z funkcji zalecana jest zaufana, zabezpieczona sieć Wi-Fi.
+
+## Sterowanie szlabanem
+
+Rejestr Wjazdów posiada moduł umożliwiający integrację z kompatybilnym sterownikiem szlabanu.
+
+W zależności od zastosowanego urządzenia i konfiguracji możliwe jest:
+
+- ręczne wydawanie polecenia otwarcia;
+- automatyczne sterowanie na podstawie skonfigurowanych reguł;
+- wykorzystanie rozpoznanych numerów rejestracyjnych w logice sterowania;
+- komunikacja ze sterownikiem za pomocą obsługiwanych interfejsów.
+
+Moduł przewiduje różne sposoby komunikacji ze sterownikami, w tym:
+
+- HTTP;
+- TCP;
+- UDP;
+- Modbus TCP;
+- port szeregowy USB/COM.
+
+Do działania tej funkcji wymagany jest kompatybilny sterownik lub moduł przekaźnikowy, prawidłowe podłączenie i odpowiednia konfiguracja. Sam program nie zawiera fizycznego sterownika szlabanu.
+
+**Ważne:** dostępność i sposób działania sterowania zależą od konkretnego urządzenia, jego możliwości oraz konfiguracji. Przed podłączeniem rzeczywistego szlabanu należy sprawdzić działanie poleceń w bezpiecznych warunkach. Nie należy traktować samego rozpoznania tablicy jako gwarancji, że szlaban może bezpiecznie otworzyć przejazd.
 
 ## Dane użytkownika i aktualizacje
 
-Program zapisuje ustawienia, konfigurację kamer, historię, listy tablic, powiadomienia, obrazy i logi w katalogu danych użytkownika. Dokładna lokalizacja może zależeć od sposobu dystrybucji i wersji programu, dlatego przed aktualizacją sprawdź katalog danych używany przez daną instalację.
+Program zapisuje ustawienia, konfigurację kamer, historię, listy tablic, powiadomienia, obrazy i logi w katalogu danych użytkownika.
+
+W standardowej instalacji dane użytkownika są przechowywane w katalogu:
+
+`%LOCALAPPDATA%\Rejestr Wjazdów\Dane`
 
 Przed aktualizacją, reinstalacją systemu Windows lub przeniesieniem programu na inny komputer wykonaj kopię zapasową całego katalogu danych. Nie usuwaj go ręcznie, jeżeli chcesz zachować historię i konfigurację. Aktualizację wykonuj instalatorem po zamknięciu programu.
 
@@ -113,7 +179,11 @@ Rzeczywista wydajność zależy od komputera, sterowników, liczby kamer, rozdzi
 
 ## Prywatność i bezpieczeństwo
 
-Panel aplikacji działa lokalnie i nasłuchuje na interfejsie `127.0.0.1`. Obraz z kamer jest pobierany ze skonfigurowanych źródeł, a zdarzenia i pliki wynikowe są zapisywane w katalogu danych użytkownika. Dostęp do komputera, folderu danych i haseł do kamer powinien być ograniczony do upoważnionych osób.
+Panel aplikacji działa lokalnie i nasłuchuje na interfejsie `127.0.0.1`. Obraz z kamer jest pobierany ze skonfigurowanych źródeł, a zdarzenia i pliki wynikowe są zapisywane w katalogu danych użytkownika.
+
+Dostęp do komputera, folderu danych i haseł do kamer powinien być ograniczony do upoważnionych osób.
+
+Funkcja powiadomień na telefon jest przeznaczona do pracy w lokalnej sieci użytkownika. Nie oznacza automatycznego udostępnienia głównego panelu w internecie.
 
 Użytkownik odpowiada za posiadanie odpowiednich uprawnień do obsługiwanych kamer i za zgodne z prawem korzystanie z obrazu oraz danych rejestracyjnych. Nie publikuj identyfikatorów komputerów, plików licencji, haseł do kamer, zrzutów z monitoringu ani logów zawierających dane klientów w publicznych zgłoszeniach. Do diagnostyki przekazuj tylko informacje potrzebne do rozwiązania problemu i usuń z nich dane wrażliwe.
 
