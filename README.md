@@ -1,7 +1,5 @@
 ### 👉 [Pobierz instalator Rejestr Wjazdów v1.0.0 (Windows x64)](../../releases/latest)
 
-
-
 # Rejestr Wjazdów
 
 **Lokalny system ANPR/LPR do odczytu tablic rejestracyjnych z kamer IP**  
@@ -25,7 +23,7 @@ Wynik OCR zależy m.in. od jakości obrazu, ostrości, oświetlenia, kąta ustaw
 
 ## Instalacja i pierwsze uruchomienie
 
-1. Pobierz instalator `REJESTR_WJAZDOW_Setup.exe` z sekcji wydań projektu lub z oficjalnego miejsca publikacji projektu.
+1. Pobierz instalator `REJESTR_WJAZDOW_Setup.exe` z sekcji wydań projektu.
 2. Uruchom instalator i przejdź przez kolejne kroki konfiguratora.
 3. Po instalacji uruchom program ze skrótu w menu Start lub z pulpitu.
 4. Program otworzy lokalny panel w przeglądarce. Domyślny adres to:
@@ -33,6 +31,20 @@ Wynik OCR zależy m.in. od jakości obrazu, ostrości, oświetlenia, kąta ustaw
    `http://127.0.0.1:8765`
 
 Jeżeli system Windows wyświetli ostrzeżenie SmartScreen, uruchamiaj instalator tylko wtedy, gdy został pobrany z zaufanego, oficjalnego źródła i masz pewność, że plik jest właściwym wydaniem. Ostrzeżenie może pojawić się, gdy instalator nie ma certyfikatu podpisu wydawcy o rozpoznanej reputacji. Nie wyłączaj programu antywirusowego ani zabezpieczeń systemu.
+
+## Wyniki skanowania instalatora
+
+Instalator `REJESTR_WJAZDOW_Setup.exe` został przeskanowany przez dwa serwisy antywirusowe. W chwili wykonania skanowania nie odnotowano wykryć.
+
+**VirusTotal — 0/47 wykryć**
+
+![Wynik skanowania instalatora w VirusTotal — 0/47](assets/virustotal-2026-12-04.png)
+
+**Jotti — 0/13 wykryć**
+
+![Wynik skanowania instalatora w Jotti — 0/13](assets/jotti-2026-12-04.png)
+
+*Wyniki dotyczą konkretnego pliku i stanu baz skanerów w dniu 4 grudnia 2026 r. Brak wykryć nie stanowi stuprocentowej gwarancji bezpieczeństwa.*
 
 ## Konfiguracja kamer IP
 
@@ -112,5 +124,5 @@ Warunki korzystania z samego programu Rejestr Wjazdów, dostępne okresy aktywac
 ## Kontakt
 
 - **Projekt:** Rejestr Wjazdów
-- **E-mail:** rejestrwjazdow@gmail.com
+- **E-mail:** [rejestrwjazdow@gmail.com](mailto:rejestrwjazdow@gmail.com)
 - **Zgłaszanie problemów:** napisz na powyższy adres. W wiadomości podaj wersję programu i opisz problem. Przed wysłaniem logów lub zrzutów ekranu usuń z nich hasła, identyfikatory licencji i inne dane wrażliwe.
