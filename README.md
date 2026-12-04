@@ -31,11 +31,11 @@ Wynik OCR zależy m.in. od jakości obrazu, ostrości, oświetlenia, kąta ustaw
 
 ### Widok panelu — kamery
 
-![Panel Rejestru Wjazdów — widok kamer](assets/kamera.png)
+![Panel Rejestru Wjazdów — widok kamer](assets/kamera.jpg)
 
 ### Widok panelu — sterowanie szlabanem
 
-![Panel Rejestru Wjazdów — sterowanie szlabanem](assets/szlaban.png)
+![Panel Rejestru Wjazdów — sterowanie szlabanem](assets/szlaban.jpg)
 
 ## Instalacja i pierwsze uruchomienie
 
