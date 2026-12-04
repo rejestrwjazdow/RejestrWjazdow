@@ -42,7 +42,7 @@ Instalator `REJESTR_WJAZDOW_Setup.exe` został przeskanowany przez dwa serwisy a
 
 **VirusTotal — 0/47 wykryć**
 
-![Wynik skanowania instalatora w VirusTotal — 0/47](assets/wirysek%202.png)
+![Wynik skanowania instalatora w VirusTotal — 0/47](assets/wirisek%202.png)
 
 **Jotti — 0/13 wykryć**
 
