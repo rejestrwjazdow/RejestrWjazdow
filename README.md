@@ -30,7 +30,11 @@ Wynik OCR zależy m.in. od jakości obrazu, ostrości, oświetlenia, kąta ustaw
 
    `http://127.0.0.1:8765`
 
-Jeżeli system Windows wyświetli ostrzeżenie SmartScreen, uruchamiaj instalator tylko wtedy, gdy został pobrany z zaufanego, oficjalnego źródła i masz pewność, że plik jest właściwym wydaniem. Ostrzeżenie może pojawić się, gdy instalator nie ma certyfikatu podpisu wydawcy o rozpoznanej reputacji. Nie wyłączaj programu antywirusowego ani zabezpieczeń systemu.
+Jeżeli podczas uruchamiania instalatora Windows wyświetli komunikat Microsoft Defender SmartScreen, nie musi to oznaczać, że program zawiera zagrożenie. Rejestr Wjazdów jest niezależnym projektem, a instalator nie posiada obecnie płatnego certyfikatu podpisu cyfrowego. Z tego powodu Windows może wyświetlać ostrzeżenie o nieznanym wydawcy lub braku rozpoznanej reputacji pliku.
+
+Instalator został dodatkowo przeskanowany przez VirusTotal i Jotti — w przedstawionych wynikach nie odnotowano wykryć (zrzuty ekranu znajdują się poniżej).
+
+Dokładamy starań, aby program był bezpieczny i działał lokalnie na komputerze użytkownika. Jeśli pobierasz instalator z oficjalnego repozytorium Rejestru Wjazdów, sprawdź, czy jest to właściwa wersja wydania.
 
 ## Wyniki skanowania instalatora
 
@@ -38,13 +42,13 @@ Instalator `REJESTR_WJAZDOW_Setup.exe` został przeskanowany przez dwa serwisy a
 
 **VirusTotal — 0/47 wykryć**
 
-![Wynik skanowania instalatora w VirusTotal — 0/47](assets/virustotal-2026-12-04.png)
+![Wynik skanowania instalatora w VirusTotal — 0/47](assets/wirysek%202.png)
 
 **Jotti — 0/13 wykryć**
 
-![Wynik skanowania instalatora w Jotti — 0/13](assets/jotti-2026-12-04.png)
+![Wynik skanowania instalatora w Jotti — 0/13](assets/wirysek1.png)
 
-*Wyniki dotyczą konkretnego pliku i stanu baz skanerów w dniu 4 grudnia 2026 r. 
+*Wyniki dotyczą konkretnego pliku i stanu baz skanerów w dniu 4 grudnia 2026 r.*
 
 ## Konfiguracja kamer IP
 
