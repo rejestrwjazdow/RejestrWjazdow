@@ -27,6 +27,16 @@ Dostępny jest **bezpłatny, 7-dniowy okres testowy**, który pozwala sprawdzić
 
 Wynik OCR zależy m.in. od jakości obrazu, ostrości, oświetlenia, kąta ustawienia kamery, prędkości pojazdu i stanu tablicy. Odczyt automatyczny należy traktować jako pomoc dla operatora, a nie gwarancję bezbłędnej identyfikacji.
 
+## Panel główny
+
+### Widok panelu — kamery
+
+![Panel Rejestru Wjazdów — widok kamer](assets/kamera.png)
+
+### Widok panelu — sterowanie szlabanem
+
+![Panel Rejestru Wjazdów — sterowanie szlabanem](assets/szlaban.png)
+
 ## Instalacja i pierwsze uruchomienie
 
 1. Pobierz instalator `REJESTR_WJAZDOW_Setup.exe` z sekcji wydań projektu.
