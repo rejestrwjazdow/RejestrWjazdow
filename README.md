@@ -128,13 +128,13 @@ Instalator `REJESTR_WJAZDOW_Setup.exe` został przeskanowany przez dwa serwisy a
 
 **VirusTotal – 0/49 wykryć**
 
-![Wynik skanowania instalatora w VirusTotal](assets/virus2.png)
+![Wynik skanowania instalatora w VirusTotal](assets/virus22.png)
 
 Zrzut przedstawia wynik VirusTotal dla pliku `REJESTR_WJAZDOW_Setup.exe`: 0 z 49 silników oznaczyło plik jako złośliwy.
 
 **Jotti – 0/13 wykryć**
 
-![Wynik skanowania instalatora w Jotti](assets/virus1.png)
+![Wynik skanowania instalatora w Jotti](assets/virus11.png)
 
 Zrzut przedstawia raport Jotti dla tego samego instalatora: 0 z 13 skanerów wykryło infekcję.
 
