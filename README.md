@@ -124,17 +124,21 @@ Program został przygotowany z myślą o lokalnym działaniu na komputerze użyt
 
 ## Wyniki skanowania instalatora
 
-Instalator `REJESTR_WJAZDOW_Setup.exe` został przeskanowany przez dwa serwisy antywirusowe. W chwili wykonania skanowania nie odnotowano wykryć.
+Instalator `REJESTR_WJAZDOW_Setup.exe` został przeskanowany przez dwa serwisy antywirusowe. Na przedstawionych zrzutach nie odnotowano wykryć.
 
-**VirusTotal – 0/47 wykryć**
+**VirusTotal – 0/49 wykryć**
 
-Wynik skanowania instalatora w VirusTotal – 0/47.
+![Wynik skanowania instalatora w VirusTotal](assets/virus2.png)
+
+Zrzut przedstawia wynik VirusTotal dla pliku `REJESTR_WJAZDOW_Setup.exe`: 0 z 49 silników oznaczyło plik jako złośliwy.
 
 **Jotti – 0/13 wykryć**
 
-Wynik skanowania instalatora w Jotti – 0/13.
+![Wynik skanowania instalatora w Jotti](assets/virus1.png)
 
-Wyniki dotyczą konkretnego pliku i stanu baz skanerów w dniu 4 grudnia 2026 r. Wyniki skanowania mogą się zmieniać wraz z aktualizacją baz antywirusowych. Przy publikacji nowego instalatora należy odnieść wyniki do właściwego wydania.
+Zrzut przedstawia raport Jotti dla tego samego instalatora: 0 z 13 skanerów wykryło infekcję.
+
+Wyniki dotyczą konkretnego pliku i stanu baz skanerów z dnia 6 grudnia 2026 r. Wyniki skanowania mogą się zmieniać wraz z aktualizacją baz antywirusowych. Nie stanowią gwarancji całkowitego bezpieczeństwa ani nie zastępują weryfikacji pliku po jego pobraniu. Przy publikacji nowego instalatora należy wykonać nowe skanowanie i zaktualizować zrzuty.
 
 ---
 
