@@ -1,7 +1,7 @@
 Licencje i informacje o komponentach zewnętrznych
 Projekt: Rejestr Wjazdów  
 Wersja dokumentu: 1.0.0  
-Data przeglądu: 3 grudnia 2026 r.
+Data przeglądu: 6 grudnia 2026 r.
 Ten dokument opisuje rozpoznane biblioteki i modele zewnętrzne używane lub wskazane w skrypcie budowania Rejestru Wjazdów. Nie zastępuje oryginalnych plików licencji ani not dołączonych przez ich autorów.
 1. Model detekcji tablic — `plate_detector.onnx`
 Pole	Informacja
@@ -19,6 +19,12 @@ Plik	`modele/vehicle_yolox_s.onnx`
 Projekt źródłowy wskazany w skrypcie budowania	Megvii-BaseDetection/YOLOX
 Licencja projektu	Apache License 2.0 (`Apache-2.0`)
 Skrypt budowania projektu wskazuje oficjalny artefakt YOLOX-S. Przy redystrybucji należy zachować licencję i informacje o pochodzeniu z projektu YOLOX. Przed każdym wydaniem należy upewnić się, że plik modelu dołączony do paczki pochodzi z deklarowanego źródła; sam wpis w skrypcie budowania nie jest kontrolą sumy konkretnego pliku.
+2A. Model OCR tablic — `plate_ocr_ppocrv5_mobile.onnx` i `plate_ocr_dict.json`
+
+Nota upstreamowa `LICENSES/NOTICE-open-lpr.txt` wskazuje, że te dwa pliki nie zostały wyprodukowane przez projekt open-lpr, lecz są konwersjami modelu rozpoznawania z PaddleOCR. W nocie zadeklarowano Apache-2.0 na poziomie projektu PaddleOCR, ale konkretnego wydania źródłowego nie udało się ustalić na podstawie zachowanych artefaktów. Nie należy przedstawiać tego jako potwierdzenia konkretnej wersji źródłowej.
+
+Model ONNX i plik słownika są parą i muszą być używane razem. Zastąpienie tylko jednego z nich może powodować nieprawidłowe dekodowanie tekstu bez jednoznacznego błędu. Przy publikacji kolejnego wydania należy zachować notę upstreamową i ponownie zweryfikować pochodzenie obu plików.
+
 3. Biblioteki i narzędzia
 Poniższa tabela opisuje licencje projektów bibliotek. Licencje dodatkowych wag, słowników, modeli, fontów i bibliotek natywnych dołączonych do konkretnego pakietu mogą być odrębne.
 Komponent	Zastosowanie	Licencja / zakres	Źródło
