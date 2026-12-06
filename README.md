@@ -1,6 +1,6 @@
 # Rejestr Wjazdów
 
-👉 **Pobierz instalator Rejestr Wjazdów v1.0.0 (Windows x64)**
+👉 **[Pobierz instalator Rejestr Wjazdów v1.0.0 (Windows x64)](https://github.com/rejestrwjazdow/RejestrWjazdow/releases/download/v1.0.0/REJESTR_WJAZDOW_Setup.exe)**
 
 🎬 **Prezentacja programu:**  
 https://youtu.be/w3gRdfqReO4
