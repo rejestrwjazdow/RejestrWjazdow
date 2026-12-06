@@ -156,6 +156,20 @@ Przed dodaniem kamery sprawdź, czy komputer z programem ma dostęp do jej strum
 
 Dla transmisji HLS wymagających sesyjnych adresów lub ciasteczek program wykorzystuje mechanizmy obsługi sesji i odświeżania dostępnych adresów strumienia.
 
+### Przygotowanie kamery do odczytu tablic
+
+Sama poprawna konfiguracja adresu RTSP nie wystarczy. Przed uruchomieniem rozpoznawania ustaw kamerę tak, aby tablice były wyraźne w miejscu, w którym pojazd wjeżdża lub wyjeżdża.
+
+1. **Ustawienie i kąt kamery** – skieruj kamerę na konkretny pas lub tor przejazdu. W miarę możliwości ustaw ją możliwie na wprost tablicy. Unikaj dużego kąta z boku oraz bardzo wysokiego montażu, ponieważ perspektywa może zniekształcać znaki.
+2. **Kadr i odległość** – nie obejmuj zbyt szerokiego obszaru. Tablica powinna być odpowiednio duża i czytelna na obrazie. Jako praktyczny punkt odniesienia warto dążyć do około 100–150 pikseli szerokości tablicy w obrazie; nie jest to gwarancja odczytu, ponieważ znaczenie mają również ostrość, kompresja i oświetlenie.
+3. **Migawka / czas ekspozycji** – przy ruchu pojazdów skróć czas migawki, aby ograniczyć rozmycie. Jako ustawienie początkowe można sprawdzić 1/500 s, a przy szybszym ruchu 1/1000 s. Po skróceniu migawki skontroluj jasność obrazu – w razie potrzeby popraw oświetlenie lub doświetlenie, zamiast pozwalać kamerze na mocne rozmywanie obrazu.
+4. **Ostrość** – ustaw ostrość na obszarze przejazdu, w którym tablica będzie najczęściej widoczna. Po zmianie położenia kamery lub zoomu sprawdź ostrość ponownie.
+5. **Rozdzielczość i strumień** – do analizy wybierz strumień o wystarczającej rozdzielczości. Jeżeli kamera udostępnia strumień główny i pomocniczy, sprawdź, który daje wyraźniejszą tablicę. Unikaj nadmiernej kompresji.
+6. **Dzień i noc** – sprawdź obraz zarówno w dzień, jak i po zmroku. Zwróć uwagę na odbicia od tablic, prześwietlenia, reflektory pojazdów i działanie oświetlacza IR. Ustaw ekspozycję tak, aby znaki na tablicy nie były całkowicie białą plamą.
+7. **Test przed uruchomieniem** – wykonaj kilka próbnych przejazdów z różną prędkością i sprawdź zapisane pełne klatki oraz wycinki tablic. Dopiero po takim teście dobierz końcowe ustawienia kamery.
+
+Nazwy i dostępność ustawień migawki, ekspozycji, WDR, IR oraz strumienia zależą od producenta i modelu kamery. Podane czasy migawki są wartościami startowymi do testów, a nie uniwersalnym ustawieniem dla każdej instalacji.
+
 ## Aktywacja licencji
 
 Aktywacja odbywa się za pomocą pliku licencji i nie wymaga stałego połączenia z internetowym serwerem licencyjnym.
@@ -359,31 +373,30 @@ Każdy zewnętrzny komponent zachowuje swoją oryginalną licencję, informacje 
 
 Najważniejsze komponenty:
 
-| Komponent | Licencja |
+| Komponent | Licencja / zakres |
 |---|---|
-| Model detekcji tablic `plate_detector.onnx` | Apache License 2.0 |
-| YOLOX – detekcja pojazdów | Apache License 2.0 |
-| RapidOCR | Apache License 2.0 |
-| FastPlateOCR | MIT |
+| Model detekcji tablic `plate_detector.onnx` | Apache License 2.0 zadeklarowana przez projekt źródłowy; dołączona jest również jego nota NOTICE |
+| Model detekcji pojazdów `vehicle_yolox_s.onnx` | Projekt YOLOX – Apache License 2.0; pochodzenie konkretnego pliku należy sprawdzić przy każdym wydaniu |
+| RapidOCR | Apache-2.0 dla biblioteki; modele OCR mają własne noty |
+| fast-plate-ocr | MIT dla biblioteki; licencję dołączonego modelu należy sprawdzać oddzielnie |
 | ONNX Runtime | MIT |
-| ONNX | Apache License 2.0 |
-| onnxconverter-common | MIT |
-| OpenCV 4.10 | Apache License 2.0 |
-| NumPy | BSD-3-Clause |
+| OpenCV | Apache-2.0 od wersji 4.5.0; starsze wersje mają inne warunki |
+| NumPy | BSD-3-Clause dla głównego projektu; pakiety binarne mogą zawierać dodatkowe komponenty |
 | cryptography | Apache-2.0 lub BSD-3-Clause |
-| CFFI | MIT No Attribution / MIT |
-| PyInstaller | GPL-2.0 z wyjątkiem pozwalającym na pakowanie aplikacji komercyjnych; wybrane pliki Apache-2.0 |
-| qrcode 8.2 | BSD-3-Clause, z dodatkową notą dotyczącą oryginalnego kodu MIT |
-| yt-dlp (pakiet Python) | Unlicense |
+| CFFI | MIT No Attribution / MIT, zależnie od wydania |
+| PyInstaller | GPL-2.0 z wyjątkiem pozwalającym na pakowanie aplikacji; wybrane pliki mają osobne warunki |
 
 Licencje modeli OCR i dodatkowych wag mogą różnić się od licencji samych bibliotek. Dotyczy to również innych bibliotek pomocniczych i zależności przechodnich używanych przez program.
 
+Ważna uwaga dotycząca modeli OCR: nota `LICENSES/NOTICE-open-lpr.txt` opisuje również pliki `plate_ocr_ppocrv5_mobile.onnx` i `plate_ocr_dict.json` jako konwersje modelu PaddleOCR. W nocie wskazano, że dokładnego wydania źródłowego nie udało się ustalić. Plik modelu i słownik stanowią parę i powinny być używane razem. Deklaracja Apache-2.0 na poziomie projektu nie zastępuje weryfikacji pochodzenia konkretnego wydania.
+
 Szczegółowy wykaz rozpoznanych komponentów, źródeł, wersji i warunków licencyjnych znajduje się w:
 
-- `LICENSE` – warunki dotyczące oryginalnego kodu i materiałów projektu Rejestr Wjazdów.
-- `THIRD_PARTY_LICENSES.md` – wykaz bibliotek, modeli, źródeł i ich licencji.
-- `LICENSES/` – oryginalne teksty licencji oraz wymagane noty i informacje o pochodzeniu modeli.
-- `requirements-runtime.txt` – przypięte wersje zależności środowiska uruchomieniowego.
+- `THIRD_PARTY_LICENSES.md` – wykaz rozpoznanych bibliotek, modeli, źródeł i ich licencji.
+- `LICENSES/Apache-2.0.txt` – tekst licencji Apache License 2.0.
+- `LICENSES/NOTICE-open-lpr.txt` – oryginalna nota projektu open-lpr dotycząca pochodzenia detektora tablic i artefaktów OCR.
+
+W aktualnym repozytorium nie ma osobnego pliku `LICENSE` określającego warunki korzystania z całego programu. Warunki korzystania z Rejestru Wjazdów są przekazywane odrębnie przez wydawcę. Nie należy traktować licencji bibliotek ani modeli jako licencji na cały program.
 
 Dla modelu `plate_detector.onnx` zachowywana jest także oryginalna nota upstream dotycząca pochodzenia modelu i danych treningowych.
 
