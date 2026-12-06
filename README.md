@@ -1,41 +1,105 @@
 # Rejestr Wjazdów
 
-### 👉 [Pobierz instalator Rejestr Wjazdów v1.0.0 (Windows x64)](../../releases/latest)
+👉 **Pobierz instalator Rejestr Wjazdów v1.0.0 (Windows x64)**
 
-**Lokalny system ANPR/LPR do odczytu tablic rejestracyjnych z kamer IP**
+🎬 **Prezentacja programu:**  
+https://youtu.be/w3gRdfqReO4
+
+💻 **Repozytorium projektu:**  
+https://github.com/rejestrwjazdow
+
+**Lokalny system ANPR/LPR do odczytu tablic rejestracyjnych, ewidencji pojazdów i obsługi wjazdów z kamer IP.**
 
 Wersja dokumentacji: **1.0.0** · Platforma: **Windows 10/11 x64**
 
 Rejestr Wjazdów służy do obserwacji wjazdów i wyjazdów, automatycznego wykrywania pojazdów oraz odczytywania numerów rejestracyjnych z obrazu kamer. Program uruchamia się na komputerze użytkownika, a obsługa odbywa się przez lokalny panel w przeglądarce.
 
-Dostępny jest **bezpłatny, 7-dniowy okres testowy**, który pozwala sprawdzić działanie programu na własnym komputerze i z własnymi kamerami. Informacje o uruchomieniu testu znajdują się w sekcji „Aktywacja licencji”.
+Nie wymaga zewnętrznej platformy chmurowej ani osobnego serwera bazodanowego. Obrazy, historia zdarzeń i dane programu są przechowywane lokalnie.
+
+Dostępny jest bezpłatny, **7-dniowy okres testowy**, który pozwala sprawdzić działanie programu na własnym komputerze i z własnymi kamerami. Informacje o uruchomieniu testu znajdują się w sekcji „Aktywacja licencji”.
+
+---
 
 ## Najważniejsze funkcje
 
-- Obsługa strumieni wideo z kamer IP, przede wszystkim RTSP.
-- Detekcja pojazdów i obszarów tablic rejestracyjnych oraz odczyt tekstu przez moduły OCR.
-- Historia zdarzeń z datą, godziną, nazwą kamery, odczytanym numerem i informacją o wyniku rozpoznania.
-- Zapisywanie wycinków tablic oraz pełnych klatek powiązanych ze zdarzeniami.
-- Wyszukiwanie i przeglądanie historii oraz eksport danych i raportów do CSV.
-- Biała i czarna lista numerów rejestracyjnych wraz z lokalnymi powiadomieniami o dopasowaniu.
-- Powiadomienia na telefon za pomocą osobnego panelu mobilnego w lokalnej sieci Wi-Fi.
-- Parowanie telefonu z komputerem za pomocą kodu QR.
-- Możliwość ręcznego sterowania podłączonym szlabanem.
-- Możliwość automatycznego sterowania szlabanem na podstawie skonfigurowanych reguł i rozpoznanych tablic.
-- Obsługa różnych sposobów komunikacji ze sterownikami szlabanów.
-- Konfiguracja kamer, ustawień działania i przechowywania danych z poziomu panelu.
+- **Obsługa kamer IP** – odczyt obrazu ze strumieni RTSP oraz kompatybilnych źródeł HLS/M3U8.
+- **Transmisje na żywo** – obsługa wybranych transmisji internetowych, w tym YouTube Live, z wykorzystaniem mechanizmu pobierania i odświeżania adresów strumieni.
+- **Automatyczna detekcja pojazdów i tablic** – lokalizowanie pojazdów, wyszukiwanie tablic oraz odczytywanie numerów.
+- **Wielosilnikowe rozpoznawanie OCR** – porównywanie wyników kilku silników, łączenie odczytów z kolejnych klatek i weryfikowanie zgodności znaków.
+- **Tablice zagraniczne** – obsługa wielu europejskich formatów rejestracyjnych, z możliwością ustawienia kraju priorytetowego.
+- **Tablice dwurzędowe** – dodatkowe warianty analizy górnego i dolnego wiersza, przydatne m.in. dla motocykli i tablic o nietypowym układzie.
+- **Historia przejazdów** – zapisywanie daty, godziny, nazwy kamery, odczytanego numeru i informacji o rozpoznaniu.
+- **Zdjęcia dokumentujące zdarzenia** – zapisywanie wycinków tablic oraz pełnych klatek z kamery w oryginalnej rozdzielczości.
+- **Biała i czarna lista** – oznaczanie wybranych numerów oraz lokalne powiadomienia o ich rozpoznaniu.
+- **Reguły obowiązywania wpisów** – możliwość ustawienia dat, dni tygodnia, przedziałów godzinowych i limitów jednorazowego wykorzystania.
+- **Baza danych SQLite** – dodatkowy lokalny magazyn historii, sugestii OCR, harmonogramów i konfiguracji parkingów.
+- **Parkingi** – tworzenie obiektów, określanie liczby miejsc i przypisywanie kamer wjazdowych oraz wyjazdowych.
+- **Raporty i eksport danych** – przeglądanie historii oraz eksportowanie danych do plików CSV.
+- **Powiadomienia na telefon** – osobny panel mobilny dostępny w lokalnej sieci Wi-Fi.
+- **Parowanie telefonu kodem QR** – wygodne i zabezpieczone połączenie telefonu z komputerem.
+- **Sterowanie szlabanami i bramami** – obsługa ręcznego i automatycznego wydawania poleceń kompatybilnym sterownikom.
+- **Obsługa wielu sterowników** – możliwość skonfigurowania kilku urządzeń niezależnie od siebie.
+- **Konfiguracja programu** – zarządzanie kamerami, priorytetem kraju, archiwizacją, trybem pracy AI i pozostałymi ustawieniami z panelu.
+- **Autostart** – możliwość automatycznego uruchamiania programu po zalogowaniu do Windows.
 
-Wynik OCR zależy m.in. od jakości obrazu, ostrości, oświetlenia, kąta ustawienia kamery, prędkości pojazdu i stanu tablicy. Odczyt automatyczny należy traktować jako pomoc dla operatora, a nie gwarancję bezbłędnej identyfikacji.
+Wynik OCR zależy m.in. od jakości obrazu, ostrości, oświetlenia, kąta ustawienia kamery, prędkości pojazdu i stanu tablicy. Program wykorzystuje kilka mechanizmów weryfikacji, ale odczyt automatyczny należy traktować jako pomoc dla operatora, a nie gwarancję bezbłędnej identyfikacji.
+
+## Rozpoznawanie tablic rejestracyjnych
+
+Silnik AI wykorzystuje detektor tablic oraz kilka silników OCR, których wyniki są porównywane i łączone w celu uzyskania bardziej wiarygodnego odczytu.
+
+### Polska i tablice zagraniczne
+
+Program rozpoznaje polskie formaty rejestracyjne oraz formaty ponad 40 innych państw objętych aktualnymi wzorcami.
+
+Wśród obsługiwanych oznaczeń znajdują się m.in.:
+
+- Polska (PL)
+- Niemcy (DE)
+- Czechy (CZ)
+- Szwajcaria (CH)
+- Ukraina (UA)
+- Francja (FR)
+- Wielka Brytania (UK)
+- Austria (AT)
+- Holandia (NL)
+- Włochy (IT)
+- Hiszpania (ES)
+- Portugalia (PT)
+
+Lista obejmuje również inne państwa europejskie.
+
+W panelu można wybrać kraj priorytetowy. Nie wyłącza to pozostałych krajów – wszystkie obsługiwane formaty są nadal analizowane. Priorytet pomaga rozstrzygać niejednoznaczne odczyty.
+
+### Tablice dwurzędowe
+
+Dla tablic składających się z dwóch wierszy stosowane są osobne warianty analizy górnej i dolnej części oraz dodatkowy wariant łączący obie części w jeden obraz.
+
+Pozwala to zwiększyć możliwości odczytu tablic, których znaki są rozmieszczone inaczej niż w standardowych tablicach jednorzędowych.
+
+---
 
 ## Panel główny
 
-### Widok panelu — kamery
+Panel Rejestru Wjazdów pozwala zarządzać całym programem z poziomu przeglądarki internetowej.
 
-![Panel Rejestru Wjazdów — widok kamer](assets/kamera.jpg)
+### Widok panelu – kamery
 
-### Widok panelu — sterowanie szlabanem
+Panel Rejestru Wjazdów – podgląd kamer, status połączeń i bieżące działanie systemu.
 
-![Panel Rejestru Wjazdów — sterowanie szlabanem](assets/szlaban.jpg)
+### Widok panelu – historia i raporty
+
+Przeglądanie rozpoznanych numerów, zdjęć, danych zdarzeń i zestawień.
+
+### Widok panelu – sterowanie szlabanami
+
+Konfiguracja urządzeń, reguł działania oraz ręczne wydawanie poleceń.
+
+### Widok panelu – baza SQLite
+
+Status lokalnej bazy danych, potwierdzone odczyty i niepotwierdzone sugestie OCR.
+
+---
 
 ## Instalacja i pierwsze uruchomienie
 
@@ -44,15 +108,17 @@ Wynik OCR zależy m.in. od jakości obrazu, ostrości, oświetlenia, kąta ustaw
 3. Po instalacji uruchom program ze skrótu w menu Start lub z pulpitu.
 4. Program otworzy lokalny panel w przeglądarce. Domyślny adres to:
 
-`http://127.0.0.1:8765`
+   `http://127.0.0.1:8765`
 
-### Informacja o Windows SmartScreen
+5. Przejdź do aktywacji licencji, a następnie dodaj swoje kamery w panelu.
+
+## Informacja o Windows SmartScreen
 
 Jeżeli podczas uruchamiania instalatora Windows wyświetli komunikat Microsoft Defender SmartScreen, nie musi to oznaczać, że program zawiera zagrożenie.
 
 Rejestr Wjazdów jest niezależnym projektem, a instalator nie posiada obecnie płatnego certyfikatu podpisu cyfrowego. Dlatego Windows może wyświetlać informację o nieznanym wydawcy lub braku rozpoznanej reputacji pliku. Jest to możliwe w przypadku nowych i mniej rozpowszechnionych programów.
 
-Instalator został dodatkowo przeskanowany przez serwisy VirusTotal i Jotti. W przedstawionych wynikach nie odnotowano wykryć. Zrzuty ekranu z wynikami znajdują się w dalszej części dokumentacji.
+Instalator został dodatkowo przeskanowany przez serwisy VirusTotal i Jotti. W przedstawionych wynikach nie odnotowano wykryć.
 
 Program został przygotowany z myślą o lokalnym działaniu na komputerze użytkownika. Instalator pobieraj z oficjalnego repozytorium projektu i zawsze sprawdzaj, czy pobierasz właściwe wydanie.
 
@@ -60,19 +126,21 @@ Program został przygotowany z myślą o lokalnym działaniu na komputerze użyt
 
 Instalator `REJESTR_WJAZDOW_Setup.exe` został przeskanowany przez dwa serwisy antywirusowe. W chwili wykonania skanowania nie odnotowano wykryć.
 
-**VirusTotal — 0/47 wykryć**
+**VirusTotal – 0/47 wykryć**
 
-![Wynik skanowania instalatora w VirusTotal — 0/47](assets/wirisek%202.png)
+Wynik skanowania instalatora w VirusTotal – 0/47.
 
-**Jotti — 0/13 wykryć**
+**Jotti – 0/13 wykryć**
 
-![Wynik skanowania instalatora w Jotti — 0/13](assets/wirysek1.png)
+Wynik skanowania instalatora w Jotti – 0/13.
 
-*Wyniki dotyczą konkretnego pliku i stanu baz skanerów w dniu 4 grudnia 2026 r. Wyniki skanowania mogą się zmieniać wraz z aktualizacją baz antywirusowych.*
+Wyniki dotyczą konkretnego pliku i stanu baz skanerów w dniu 4 grudnia 2026 r. Wyniki skanowania mogą się zmieniać wraz z aktualizacją baz antywirusowych. Przy publikacji nowego instalatora należy odnieść wyniki do właściwego wydania.
+
+---
 
 ## Konfiguracja kamer IP
 
-Do dodania kamery potrzebny jest **adres strumienia wideo**, a nie tylko adres strony WWW służącej do konfiguracji kamery.
+Do dodania kamery potrzebny jest adres strumienia wideo, a nie tylko adres strony WWW służącej do konfiguracji kamery.
 
 Przykładowy ogólny format RTSP:
 
@@ -80,41 +148,56 @@ Przykładowy ogólny format RTSP:
 rtsp://UŻYTKOWNIK:HASŁO@ADRES_IP:554/ŚCIEŻKA_STRUMIENIA
 ```
 
-Przykład pokazuje jedynie układ adresu. Dokładna ścieżka strumienia zależy od producenta, modelu i konfiguracji kamery. Dane logowania oraz adres IP należy zastąpić własnymi wartościami. Jeżeli hasło zawiera znaki specjalne, może wymagać kodowania zgodnego z formatem URL.
+Przykład pokazuje jedynie układ adresu. Dokładna ścieżka strumienia zależy od producenta, modelu i konfiguracji kamery. Dane logowania oraz adres IP należy zastąpić własnymi wartościami.
+
+Program może również obsługiwać kompatybilne adresy HLS/M3U8 oraz wybrane źródła transmisji internetowych.
 
 Przed dodaniem kamery sprawdź, czy komputer z programem ma dostęp do jej strumienia w sieci lokalnej, czy RTSP jest włączony oraz czy używasz poprawnej nazwy użytkownika i hasła. Adres panelu WWW kamery, np. `http://192.168.1.50`, zwykle nie jest adresem RTSP.
+
+Dla transmisji HLS wymagających sesyjnych adresów lub ciasteczek program wykorzystuje mechanizmy obsługi sesji i odświeżania dostępnych adresów strumienia.
 
 ## Aktywacja licencji
 
 Aktywacja odbywa się za pomocą pliku licencji i nie wymaga stałego połączenia z internetowym serwerem licencyjnym.
 
-Przed zakupem można skorzystać z **bezpłatnego 7-dniowego okresu testowego**. Aby go uruchomić, skontaktuj się z wydawcą i poproś o plik licencji testowej. Test jest aktywowany w taki sam sposób jak standardowa licencja.
+Przed zakupem można skorzystać z bezpłatnego 7-dniowego okresu testowego. Aby go uruchomić, skontaktuj się z wydawcą i poproś o plik licencji testowej. Test jest aktywowany w taki sam sposób jak standardowa licencja.
 
 1. Przy pierwszym uruchomieniu przejdź do ekranu aktywacji.
 2. Użyj przycisku **KOPIUJ MÓJ IDENTYFIKATOR**, aby skopiować identyfikator komputera wyświetlony przez program.
 3. Przekaż identyfikator wydawcy, korzystając z oficjalnego kanału kontaktu.
-4. Otrzymasz plik `licencja.oko` — testowy albo standardowy. Zapisz go na komputerze.
+4. Otrzymasz plik `licencja.oko` – testowy albo standardowy. Zapisz go na komputerze.
 5. Wróć do programu, wybierz otrzymany plik i naciśnij **AKTYWUJ LICENCJĘ**.
 6. Po poprawnej weryfikacji program uruchomi kamery i analizę AI.
 
-Licencja jest podpisana cyfrowo i przypisana do identyfikatora komputera. Może określać okres ważności oraz maksymalną liczbę aktywnych kamer. Nie edytuj pliku licencji ręcznie — zmiana jego zawartości unieważnia podpis. W razie wymiany komputera lub problemów z aktywacją napisz na adres kontaktowy podany w sekcji **Kontakt**.
+Licencja jest podpisana cyfrowo i przypisana do identyfikatora komputera. Może określać okres ważności oraz maksymalną liczbę aktywnych kamer. Nie edytuj pliku licencji ręcznie – zmiana jego zawartości unieważnia podpis.
+
+W razie wymiany komputera lub problemów z aktywacją napisz na adres kontaktowy podany w sekcji Kontakt.
 
 ## Panel sterowania
 
-Panel jest uruchamiany lokalnie na komputerze, na którym działa aplikacja. Domyślnie dostępny jest pod adresem `http://127.0.0.1:8765`. Adres `127.0.0.1` oznacza ten sam komputer — panel nie jest wystawiany automatycznie do sieci lokalnej ani do internetu.
+Panel jest uruchamiany lokalnie na komputerze, na którym działa aplikacja. Domyślnie dostępny jest pod adresem `http://127.0.0.1:8765`. Adres 127.0.0.1 oznacza ten sam komputer – panel nie jest wystawiany automatycznie do sieci lokalnej ani do internetu.
 
 W panelu można:
 
 - przeglądać podgląd i status skonfigurowanych kamer;
 - dodawać, edytować i wyłączać źródła obrazu;
+- ustawić kraj priorytetowy dla rozpoznawania tablic;
+- wybrać tryb pracy silnika AI;
 - przeglądać historię zdarzeń i powiązane obrazy;
 - wyszukiwać wpisy oraz pobierać dane i raporty CSV;
 - zarządzać białą i czarną listą tablic;
-- przeglądać powiadomienia o rozpoznanych numerach znajdujących się na listach;
-- konfigurować i obsługiwać moduł sterowania szlabanem;
-- ręcznie wydawać polecenia otwarcia szlabanu, jeśli sterownik jest podłączony i skonfigurowany.
+- tworzyć harmonogramy obowiązywania wpisów;
+- przeglądać powiadomienia o rozpoznanych numerach;
+- konfigurować i obsługiwać sterowniki szlabanów;
+- zarządzać parkingami i przypisanymi do nich kamerami;
+- sprawdzać stan bazy SQLite oraz przeglądać niepotwierdzone propozycje OCR;
+- ustawić okres przechowywania danych;
+- włączyć automatyczne uruchamianie programu wraz z Windows;
+- zmieniać język interfejsu.
 
-**Biała lista** i **czarna lista** służą do oznaczania numerów, które mają wywoływać powiadomienia po rozpoznaniu. Jeżeli ten sam numer znajduje się na obu listach, program tworzy wspólne powiadomienie. Listy nie są samodzielnym systemem kontroli dostępu — działanie automatycznego sterowania szlabanem zależy od konfiguracji reguł i podłączonego sterownika.
+Biała lista i czarna lista służą do oznaczania numerów, które mają wywoływać powiadomienia po rozpoznaniu. Dla wpisów można dodatkowo skonfigurować terminy obowiązywania, konkretne dni tygodnia, godziny i limity jednorazowego wykorzystania.
+
+Listy nie są samodzielnym systemem kontroli dostępu – działanie automatycznego sterowania szlabanem zależy od konfiguracji reguł i podłączonego sterownika.
 
 ## Powiadomienia na telefon
 
@@ -135,26 +218,29 @@ Kod QR jest jednorazowy i wygasa po 120 sekundach. Po sparowaniu telefon może p
 ### Jak działają powiadomienia?
 
 - Telefon wyświetla informacje o dopasowaniach z białej i czarnej listy.
+- Można korzystać z obu rodzajów powiadomień zgodnie z konfiguracją.
 - Połączenie przeznaczone jest do prywatnej sieci lokalnej, a nie do publicznego internetu.
 - Lista zdarzeń odświeża się co kilka sekund, gdy panel jest otwarty na pierwszym planie.
 - Nie są to systemowe powiadomienia push.
 - Po zamknięciu strony lub przejściu przeglądarki w tło aktualizowanie może zostać wstrzymane.
-- Panel mobilny służy do powiadomień i nie udostępnia pełnego panelu komputerowego ani sterowania szlabanem.
+- Panel mobilny służy do powiadomień i nie udostępnia pełnego panelu komputerowego, kamer, archiwum ani sterowania szlabanem.
 
 Do korzystania z funkcji zalecana jest zaufana, zabezpieczona sieć Wi-Fi.
 
 ## Sterowanie szlabanem
 
-Rejestr Wjazdów posiada moduł umożliwiający integrację z kompatybilnym sterownikiem szlabanu.
+Rejestr Wjazdów posiada moduł umożliwiający integrację z kompatybilnymi sterownikami szlabanów i bram.
 
 W zależności od zastosowanego urządzenia i konfiguracji możliwe jest:
 
 - ręczne wydawanie polecenia otwarcia;
 - automatyczne sterowanie na podstawie skonfigurowanych reguł;
 - wykorzystanie rozpoznanych numerów rejestracyjnych w logice sterowania;
-- komunikacja ze sterownikiem za pomocą obsługiwanych interfejsów.
+- obsługa kilku urządzeń sterujących;
+- osobna konfiguracja komunikacji dla poszczególnych sterowników;
+- sprawdzanie historii wykonanych poleceń.
 
-Moduł przewiduje różne sposoby komunikacji ze sterownikami, w tym:
+Moduł obsługuje następujące sposoby komunikacji:
 
 - HTTP;
 - TCP;
@@ -162,28 +248,94 @@ Moduł przewiduje różne sposoby komunikacji ze sterownikami, w tym:
 - Modbus TCP;
 - port szeregowy USB/COM.
 
+Dostępny jest również tryb symulacji, pozwalający sprawdzić reguły działania bez podłączania rzeczywistego urządzenia.
+
 Do działania tej funkcji wymagany jest kompatybilny sterownik lub moduł przekaźnikowy, prawidłowe podłączenie i odpowiednia konfiguracja. Sam program nie zawiera fizycznego sterownika szlabanu.
 
-**Ważne:** dostępność i sposób działania sterowania zależą od konkretnego urządzenia, jego możliwości oraz konfiguracji. Przed podłączeniem rzeczywistego szlabanu należy sprawdzić działanie poleceń w bezpiecznych warunkach. Nie należy traktować samego rozpoznania tablicy jako gwarancji, że szlaban może bezpiecznie otworzyć przejazd.
+Ważne: dostępność i sposób działania sterowania zależą od konkretnego urządzenia, jego możliwości oraz konfiguracji. Przed podłączeniem rzeczywistego szlabanu należy sprawdzić działanie poleceń w bezpiecznych warunkach. Nie należy traktować samego rozpoznania tablicy jako gwarancji, że szlaban może bezpiecznie otworzyć przejazd.
+
+## Parkingi
+
+Program zawiera dodatkowy moduł zarządzania parkingami, który można skonfigurować bez konieczności korzystania z tej funkcji.
+
+Możliwe jest:
+
+- tworzenie kilku niezależnych parkingów;
+- nadawanie im własnych nazw;
+- określanie liczby dostępnych miejsc;
+- przypisywanie wybranych kamer do konkretnych parkingów;
+- określanie roli kamery jako wjazdowej lub wyjazdowej;
+- rejestrowanie zdarzeń wjazdu i wyjazdu;
+- wyświetlanie informacji o zajętości oraz wolnych miejscach;
+- eksportowanie danych parkingowych do CSV.
+
+Licznik zajętości wymaga prawidłowo przypisanych kamer i zdarzeń z rozpoznanym kierunkiem. Samo dodanie kamery nie oznacza jeszcze automatycznego naliczania wjazdów i wyjazdów.
+
+Moduł parkingów jest opcjonalny – program może działać normalnie bez tworzenia jakiegokolwiek parkingu.
+
+## Baza danych SQLite
+
+Rejestr Wjazdów wykorzystuje lokalną bazę SQLite do przechowywania dodatkowych danych programu.
+
+SQLite jest wbudowaną bazą danych. Nie wymaga instalowania osobnego serwera ani utrzymywania połączenia z internetem.
+
+Baza tworzona jest automatycznie w katalogu danych programu pod nazwą:
+
+`rejestr_danych.sqlite3`
+
+W bazie przechowywane są:
+
+- kopie potwierdzonych odczytów;
+- niepotwierdzone propozycje rozpoznania OCR;
+- dodatkowe informacje o odczytach, kamerach i zgodności silników;
+- konfiguracje parkingów i zdarzenia parkingowe;
+- harmonogramy białej i czarnej listy;
+- limity jednorazowego wykorzystania wpisów.
+
+Przy uruchomieniu program może zaimportować dotychczasowe rekordy historii CSV do SQLite. Oryginalny plik CSV pozostaje zachowany.
+
+### Niepotwierdzone sugestie OCR
+
+Program może zapisywać sensowne kandydatury rozpoznania, które nie przeszły pełnego progu potwierdzenia.
+
+Takie propozycje trafiają do oddzielnego zestawienia. Nie są traktowane jako potwierdzone tablice, nie uruchamiają powiadomień i nie sterują szlabanem.
+
+Dzięki temu można sprawdzić część przypadków, w których OCR zebrał kilka zgodnych wskazań, ale nie uzyskał wystarczającej pewności do automatycznego zatwierdzenia.
+
+### Eksport i kopia zapasowa
+
+W panelu dostępne są osobne eksporty:
+
+- historii SQLite;
+- niepotwierdzonych sugestii OCR;
+- danych parkingowych.
+
+SQLite działa obecnie równolegle z dotychczasowym zapisem CSV. Główny ekran „Historia tablic” nadal korzysta z istniejącej historii CSV, a SQLite przechowuje dodatkową kopię potwierdzonych odczytów i dane rozszerzonych modułów.
+
+Przed ręcznym kopiowaniem pliku bazy zatrzymaj program i skopiuj `rejestr_danych.sqlite3` razem z ewentualnymi plikami `-wal` i `-shm`. Nie usuwaj ani nie edytuj pliku bazy podczas pracy programu.
 
 ## Dane użytkownika i aktualizacje
 
-Program zapisuje ustawienia, konfigurację kamer, historię, listy tablic, powiadomienia, obrazy i logi w katalogu danych użytkownika.
+Program zapisuje ustawienia, konfigurację kamer, historię, listy tablic, powiadomienia, obrazy, logi i dane dodatkowych modułów w katalogu danych użytkownika.
 
 W standardowej instalacji dane użytkownika są przechowywane w katalogu:
 
 `%LOCALAPPDATA%\Rejestr Wjazdów\Dane`
 
-Przed aktualizacją, reinstalacją systemu Windows lub przeniesieniem programu na inny komputer wykonaj kopię zapasową całego katalogu danych. Nie usuwaj go ręcznie, jeżeli chcesz zachować historię i konfigurację. Aktualizację wykonuj instalatorem po zamknięciu programu.
+Przed aktualizacją, reinstalacją systemu Windows lub przeniesieniem programu na inny komputer wykonaj kopię zapasową całego katalogu danych.
+
+Nie usuwaj go ręcznie, jeżeli chcesz zachować historię i konfigurację. Aktualizację wykonuj instalatorem po zamknięciu programu.
 
 ## Wymagania i wykorzystanie GPU
 
 - Windows 10 lub Windows 11, system 64-bitowy.
 - Komputer z dostępem sieciowym do kamer IP.
-- Wystarczająca ilość pamięci RAM i wolnego miejsca na dysku — zapotrzebowanie rośnie wraz z liczbą kamer, rozdzielczością i ilością zapisywanych obrazów.
+- Wystarczająca ilość pamięci RAM i wolnego miejsca na dysku – zapotrzebowanie rośnie wraz z liczbą kamer, rozdzielczością i ilością zapisywanych obrazów.
 - Sterownik karty graficznej zgodny z DirectX 12/DirectML, jeśli ma być używana akceleracja detekcji.
 
-Detekcja oparta na modelach ONNX może korzystać z DirectML, jeżeli odpowiedni dostawca jest dostępny w systemie. Gdy akceleracja nie jest dostępna, program może użyć CPU. W aktualnej konfiguracji rozpoznawanie tekstu OCR jest wykonywane na CPU, dlatego sama karta graficzna nie eliminuje obciążenia procesora.
+Detekcja oparta na modelach ONNX może korzystać z DirectML, jeżeli odpowiedni dostawca jest dostępny w systemie. Gdy akceleracja nie jest dostępna, program może użyć CPU.
+
+Rozpoznawanie tekstu OCR w aktualnej konfiguracji jest wykonywane na CPU, dlatego sama karta graficzna nie eliminuje obciążenia procesora.
 
 Rzeczywista wydajność zależy od komputera, sterowników, liczby kamer, rozdzielczości strumieni, liczby klatek i warunków obrazu. Nie ma jednej gwarantowanej liczby obsługiwanych kamer dla każdego komputera.
 
@@ -191,22 +343,62 @@ Rzeczywista wydajność zależy od komputera, sterowników, liczby kamer, rozdzi
 
 Panel aplikacji działa lokalnie i nasłuchuje na interfejsie `127.0.0.1`. Obraz z kamer jest pobierany ze skonfigurowanych źródeł, a zdarzenia i pliki wynikowe są zapisywane w katalogu danych użytkownika.
 
+Dane historii i baza SQLite pozostają na komputerze użytkownika. Program nie wymaga zewnętrznego serwera bazodanowego ani chmurowego magazynu danych.
+
 Dostęp do komputera, folderu danych i haseł do kamer powinien być ograniczony do upoważnionych osób.
 
 Funkcja powiadomień na telefon jest przeznaczona do pracy w lokalnej sieci użytkownika. Nie oznacza automatycznego udostępnienia głównego panelu w internecie.
 
-Użytkownik odpowiada za posiadanie odpowiednich uprawnień do obsługiwanych kamer i za zgodne z prawem korzystanie z obrazu oraz danych rejestracyjnych. Nie publikuj identyfikatorów komputerów, plików licencji, haseł do kamer, zrzutów z monitoringu ani logów zawierających dane klientów w publicznych zgłoszeniach. Do diagnostyki przekazuj tylko informacje potrzebne do rozwiązania problemu i usuń z nich dane wrażliwe.
+Użytkownik odpowiada za posiadanie odpowiednich uprawnień do obsługiwanych kamer i za zgodne z prawem korzystanie z obrazu oraz danych rejestracyjnych. Nie publikuj identyfikatorów komputerów, plików licencji, haseł do kamer, zrzutów z monitoringu ani logów zawierających dane klientów w publicznych zgłoszeniach.
 
 ## Komponenty zewnętrzne i licencje
 
-Program wykorzystuje biblioteki i modele zewnętrzne. Ich warunki licencyjne dotyczą konkretnych komponentów i nie oznaczają automatycznie, że cały program Rejestr Wjazdów jest udostępniany na tej samej licencji.
+Program wykorzystuje własne rozwiązania oraz biblioteki i modele udostępniane przez inne projekty.
 
-Wykaz rozpoznanych komponentów, źródeł, identyfikatorów licencji i informacji o wymaganych notach znajduje się w pliku [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md). Teksty licencji i nota dotycząca modelu detekcji tablic są w katalogu [`LICENSES`](LICENSES/).
+Każdy zewnętrzny komponent zachowuje swoją oryginalną licencję, informacje o autorach i wymagane noty. Nie oznacza to automatycznie, że cały Rejestr Wjazdów jest udostępniany na licencji wykorzystywanej przez jedną z bibliotek.
 
-Warunki korzystania z samego programu Rejestr Wjazdów, dostępne okresy aktywacji i limity kamer są określane w odrębnej licencji wydawanej użytkownikowi. Licencje komponentów zewnętrznych nie zastępują tej licencji.
+Najważniejsze komponenty:
+
+| Komponent | Licencja |
+|---|---|
+| Model detekcji tablic `plate_detector.onnx` | Apache License 2.0 |
+| YOLOX – detekcja pojazdów | Apache License 2.0 |
+| RapidOCR | Apache License 2.0 |
+| FastPlateOCR | MIT |
+| ONNX Runtime | MIT |
+| ONNX | Apache License 2.0 |
+| onnxconverter-common | MIT |
+| OpenCV 4.10 | Apache License 2.0 |
+| NumPy | BSD-3-Clause |
+| cryptography | Apache-2.0 lub BSD-3-Clause |
+| CFFI | MIT No Attribution / MIT |
+| PyInstaller | GPL-2.0 z wyjątkiem pozwalającym na pakowanie aplikacji komercyjnych; wybrane pliki Apache-2.0 |
+| qrcode 8.2 | BSD-3-Clause, z dodatkową notą dotyczącą oryginalnego kodu MIT |
+| yt-dlp (pakiet Python) | Unlicense |
+
+Licencje modeli OCR i dodatkowych wag mogą różnić się od licencji samych bibliotek. Dotyczy to również innych bibliotek pomocniczych i zależności przechodnich używanych przez program.
+
+Szczegółowy wykaz rozpoznanych komponentów, źródeł, wersji i warunków licencyjnych znajduje się w:
+
+- `LICENSE` – warunki dotyczące oryginalnego kodu i materiałów projektu Rejestr Wjazdów.
+- `THIRD_PARTY_LICENSES.md` – wykaz bibliotek, modeli, źródeł i ich licencji.
+- `LICENSES/` – oryginalne teksty licencji oraz wymagane noty i informacje o pochodzeniu modeli.
+- `requirements-runtime.txt` – przypięte wersje zależności środowiska uruchomieniowego.
+
+Dla modelu `plate_detector.onnx` zachowywana jest także oryginalna nota upstream dotycząca pochodzenia modelu i danych treningowych.
+
+Licencje Apache-2.0, MIT i BSD-3-Clause dopuszczają określone formy wykorzystania i redystrybucji komponentów również w projektach komercyjnych, przy zachowaniu wymaganych informacji o autorach, licencjach i notach.
+
+**Warunki korzystania z samego programu Rejestr Wjazdów są określane odrębną licencją wydawcy.** Dostępne okresy aktywacji, zakres korzystania z programu, limity urządzeń, aktualizacje i warunki zastosowania komercyjnego określa licencja przekazywana użytkownikowi.
+
+Samo udostępnienie repozytorium do wglądu nie oznacza automatycznego udzielenia prawa do kopiowania, modyfikowania, dalszego rozpowszechniania lub odsprzedaży oryginalnego programu.
+
+Licencje komponentów zewnętrznych nie zastępują licencji użytkownika Rejestru Wjazdów.
 
 ## Kontakt
 
-- **Projekt:** Rejestr Wjazdów
-- **E-mail:** [rejestrwjazdow@gmail.com](mailto:rejestrwjazdow@gmail.com)
-- **Zgłaszanie problemów:** napisz na powyższy adres. W wiadomości podaj wersję programu i opisz problem. Przed wysłaniem logów lub zrzutów ekranu usuń z nich hasła, identyfikatory licencji i inne dane wrażliwe.
+**Projekt:** Rejestr Wjazdów
+
+**E-mail:** rejestrwjazdow@gmail.com
+
+**Zgłaszanie problemów:** napisz na powyższy adres. W wiadomości podaj wersję programu i opisz problem. Przed wysłaniem logów lub zrzutów ekranu usuń z nich hasła, identyfikatory licencji i inne dane wrażliwe.
