@@ -138,7 +138,7 @@ Zrzut przedstawia wynik VirusTotal dla pliku `REJESTR_WJAZDOW_Setup.exe`: 0 z 49
 
 Zrzut przedstawia raport Jotti dla tego samego instalatora: 0 z 13 skanerów wykryło infekcję.
 
-Wyniki dotyczą konkretnego pliku i stanu baz skanerów z dnia 6 grudnia 2026 r. Wyniki skanowania mogą się zmieniać wraz z aktualizacją baz antywirusowych. Nie stanowią gwarancji całkowitego bezpieczeństwa ani nie zastępują weryfikacji pliku po jego pobraniu. Przy publikacji nowego instalatora należy wykonać nowe skanowanie i zaktualizować zrzuty.
+Wyniki dotyczą konkretnego pliku i stanu baz skanerów z dnia 6 grudnia 2026 r.
 
 ---
 
