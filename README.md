@@ -23,7 +23,6 @@ Dostępny jest bezpłatny, **7-dniowy okres testowy**, który pozwala sprawdzić
 ## Najważniejsze funkcje
 
 - **Obsługa kamer IP** – odczyt obrazu ze strumieni RTSP oraz kompatybilnych źródeł HLS/M3U8.
-- **Transmisje na żywo** – obsługa wybranych transmisji internetowych, w tym YouTube Live, z wykorzystaniem mechanizmu pobierania i odświeżania adresów strumieni.
 - **Automatyczna detekcja pojazdów i tablic** – lokalizowanie pojazdów, wyszukiwanie tablic oraz odczytywanie numerów.
 - **Wielosilnikowe rozpoznawanie OCR** – porównywanie wyników kilku silników, łączenie odczytów z kolejnych klatek i weryfikowanie zgodności znaków.
 - **Tablice zagraniczne** – obsługa wielu europejskich formatów rejestracyjnych, z możliwością ustawienia kraju priorytetowego.
