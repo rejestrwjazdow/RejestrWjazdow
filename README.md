@@ -22,7 +22,7 @@ Dostępny jest bezpłatny, **7-dniowy okres testowy**, który pozwala sprawdzić
 
 ## Najważniejsze funkcje
 
-- **Obsługa kamer IP** – odczyt obrazu ze strumieni RTSP oraz kompatybilnych źródeł HLS/M3U8.
+- **Obsługa kamer IP** – odczyt obrazu ze strumieni RTSP oraz kompatybilnych źródeł HLS/M3U8 - ciągły strumień.
 - **Automatyczna detekcja pojazdów i tablic** – lokalizowanie pojazdów, wyszukiwanie tablic oraz odczytywanie numerów.
 - **Wielosilnikowe rozpoznawanie OCR** – porównywanie wyników kilku silników, łączenie odczytów z kolejnych klatek i weryfikowanie zgodności znaków.
 - **Tablice zagraniczne** – obsługa wielu europejskich formatów rejestracyjnych, z możliwością ustawienia kraju priorytetowego.
@@ -157,7 +157,6 @@ Program może również obsługiwać kompatybilne adresy HLS/M3U8 oraz wybrane �
 
 Przed dodaniem kamery sprawdź, czy komputer z programem ma dostęp do jej strumienia w sieci lokalnej, czy RTSP jest włączony oraz czy używasz poprawnej nazwy użytkownika i hasła. Adres panelu WWW kamery, np. `http://192.168.1.50`, zwykle nie jest adresem RTSP.
 
-Dla transmisji HLS wymagających sesyjnych adresów lub ciasteczek program wykorzystuje mechanizmy obsługi sesji i odświeżania dostępnych adresów strumienia.
 
 ### Przygotowanie kamery do odczytu tablic
 
