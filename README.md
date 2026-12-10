@@ -16,7 +16,7 @@ Rejestr Wjazdów służy do obserwacji wjazdów i wyjazdów, automatycznego wykr
 
 Nie wymaga zewnętrznej platformy chmurowej ani osobnego serwera bazodanowego. Obrazy, historia zdarzeń i dane programu są przechowywane lokalnie.
 
-Dostępny jest bezpłatny, **7-dniowy okres testowy**, który pozwala sprawdzić działanie programu na własnym komputerze i z własnymi kamerami. Informacje o uruchomieniu testu znajdują się w sekcji „Aktywacja licencji”.
+Dostępny jest bezpłatny, **7-dniowy okres testowy**, który pozwala sprawdzić działanie programu na własnym komputerze i z własnymi kamerami. Czas okresu próbnego zaczyna być liczony dopiero po kliknięciu przez użytkownika przycisku aktywacji. Informacje o uruchomieniu testu znajdują się w sekcji „Aktywacja licencji”.
 
 ---
 
@@ -181,11 +181,31 @@ Przed zakupem można skorzystać z bezpłatnego 7-dniowego okresu testowego. Aby
 1. Przy pierwszym uruchomieniu przejdź do ekranu aktywacji.
 2. Użyj przycisku **KOPIUJ MÓJ IDENTYFIKATOR**, aby skopiować identyfikator komputera wyświetlony przez program.
 3. Przekaż identyfikator wydawcy, korzystając z oficjalnego kanału kontaktu.
-4. Otrzymasz plik `licencja.oko` – testowy albo standardowy. Zapisz go na komputerze.
+4. Otrzymasz plik licencji z rozszerzeniem `.licencjaRW` – testowy albo standardowy. Zapisz go na komputerze.
 5. Wróć do programu, wybierz otrzymany plik i naciśnij **AKTYWUJ LICENCJĘ**.
 6. Po poprawnej weryfikacji program uruchomi kamery i analizę AI.
 
-Licencja jest podpisana cyfrowo i przypisana do identyfikatora komputera. Może określać okres ważności oraz maksymalną liczbę aktywnych kamer. Nie edytuj pliku licencji ręcznie – zmiana jego zawartości unieważnia podpis.
+### Czas aktywacji i ważności
+
+Czas licencji zaczyna być liczony dopiero w chwili, gdy użytkownik kliknie **AKTYWUJ LICENCJĘ** w programie. Samo wystawienie lub pobranie pliku nie rozpoczyna okresu ważności.
+
+Wydawca może określić czas licencji w minutach, godzinach lub dniach — minimalny okres może wynosić 1 minutę — albo ustawić licencję bezterminową. Plik może mieć również opcjonalny termin, do którego można go aktywować. Domyślnie taki limit nie jest ustawiony.
+
+Przed aktywacją program informuje, że po rozpoczęciu liczenia czasu nie można go zatrzymać. Po aktywacji wyświetla przyznany okres oraz datę i godzinę wygaśnięcia.
+
+Ponowna próba aktywacji tego samego pliku, usunięcie danych programu ani użycie innego konta Windows nie rozpoczynają okresu od nowa. Stan czasu licencji jest zapisywany i weryfikowany w kilku miejscach. Cofnięcie daty lub czasu systemowego może spowodować zablokowanie licencji.
+
+### Wygaśnięcie licencji
+
+Po wygaśnięciu licencji program przechodzi ponownie do ekranu aktywacji i wyświetla komunikat **„Licencja wygasła”** oraz możliwość wskazania kolejnego pliku licencji. Aplikacja nie zamyka się całkowicie.
+
+Do czasu aktywowania nowego, prawidłowego pliku kamery i analiza AI pozostają wyłączone. Po poprawnej aktywacji nowej licencji ich działanie jest automatycznie wznawiane.
+
+### Format pliku i zgodność
+
+Nowe pliki licencji mają rozszerzenie `.licencjaRW`. Wcześniejsze pliki `.oko` pozostają obsługiwane przez aktualny mechanizm licencji, więc istniejące licencje nie tracą ważności wyłącznie z powodu zmiany rozszerzenia.
+
+Licencja jest podpisana cyfrowo i przypisana do identyfikatora komputera. Może określać okres ważności, termin aktywacji oraz maksymalną liczbę aktywnych kamer. Nie edytuj pliku licencji ręcznie – zmiana jego zawartości unieważnia podpis.
 
 W razie wymiany komputera lub problemów z aktywacją napisz na adres kontaktowy podany w sekcji Kontakt.
 
@@ -332,7 +352,7 @@ Przed ręcznym kopiowaniem pliku bazy zatrzymaj program i skopiuj `rejestr_danyc
 
 ## Dane użytkownika i aktualizacje
 
-Program zapisuje ustawienia, konfigurację kamer, historię, listy tablic, powiadomienia, obrazy, logi i dane dodatkowych modułów w katalogu danych użytkownika.
+Program zapisuje ustawienia, konfigurację kamer, historię, listy tablic, powiadomienia, obrazy, logi, plik aktywnej licencji i dane dodatkowych modułów w katalogu danych użytkownika.
 
 W standardowej instalacji dane użytkownika są przechowywane w katalogu:
 
@@ -340,7 +360,15 @@ W standardowej instalacji dane użytkownika są przechowywane w katalogu:
 
 Przed aktualizacją, reinstalacją systemu Windows lub przeniesieniem programu na inny komputer wykonaj kopię zapasową całego katalogu danych.
 
-Nie usuwaj go ręcznie, jeżeli chcesz zachować historię i konfigurację. Aktualizację wykonuj instalatorem po zamknięciu programu.
+Nie usuwaj go ręcznie, jeżeli chcesz zachować historię i konfigurację.
+
+### Aktualizacja do nowszej wersji
+
+Aby zaktualizować program, pobierz i uruchom nowszy instalator Rejestru Wjazdów. Nie trzeba wcześniej odinstalowywać poprzedniej wersji. Instalator aktualizuje pliki programu w dotychczasowej lokalizacji instalacji.
+
+Przed uruchomieniem instalatora zamknij Rejestr Wjazdów. Jeżeli instalator poprosi o wskazanie folderu, wybierz dotychczasową lokalizację programu, aby uniknąć utworzenia drugiej instalacji.
+
+Dane użytkownika są przechowywane poza katalogiem instalacyjnym, dlatego standardowa aktualizacja nie powinna usuwać licencji, ustawień, konfiguracji kamer, historii, bazy SQLite ani zapisanych obrazów. Mimo to przed aktualizacją zalecane jest wykonanie kopii zapasowej katalogu danych.
 
 ## Wymagania i wykorzystanie GPU
 
